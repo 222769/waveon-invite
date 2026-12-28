@@ -1,9 +1,9 @@
 # Waveon invite page
 
 Static landing page for Waveon "Listen Together" party invites, served on GitHub Pages at
-**waveon.hxmedia.com**.
+**waveon.hxali.com**.
 
-The app shares links of the form `https://waveon.hxmedia.com/invite/<CODE>`. This page:
+The app shares links of the form `https://waveon.hxali.com/invite/<CODE>`. This page:
 
 - shows the invite code with a **Copy** button,
 - **Open in Waveon** → deep-links into the app via `waveon://party/<CODE>`,
@@ -13,7 +13,7 @@ The app shares links of the form `https://waveon.hxmedia.com/invite/<CODE>`. Thi
 
 - `index.html` — the page (also handles `?code=` / `?server=` query forms).
 - `404.html` — identical copy, so `/invite/<CODE>` paths render on GitHub Pages (static SPA routing).
-- `CNAME` — custom domain (`waveon.hxmedia.com`).
+- `CNAME` — custom domain (`waveon.hxali.com`).
 
 ## Config
 
