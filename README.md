@@ -1,23 +1,26 @@
-# Waveon invite page
+# Waveon website
 
-Static landing page for Waveon "Listen Together" party invites, served on GitHub Pages at
-**waveon.hxali.com**.
+Static site on GitHub Pages at **waveon.hxali.com**.
 
-The app shares links of the form `https://waveon.hxali.com/invite/<CODE>`. This page:
-
-- shows the invite code with a **Copy** button,
-- **Open in Waveon** → deep-links into the app via `waveon://party/<CODE>`,
-- **Install Waveon** → adds the HX-Repo source in SideStore/AltStore for people who don't have it yet.
-
-## Files
-
-- `index.html` — the page (also handles `?code=` / `?server=` query forms).
-- `404.html` — identical copy, so `/invite/<CODE>` paths render on GitHub Pages (static SPA routing).
+- `index.html` — **home page**: download the IPA, copy the source/repo URL, and one-tap
+  **Add to FlareStore / SideStore / AltStore**.
+- `404.html` — **party invite page**, served for `/invite/<CODE>` paths (static SPA routing on
+  GitHub Pages). Shows the code + Copy, **Open in Waveon** via `waveon://party/<CODE>`, and a link
+  to the home page to install. Any stray path with no invite code redirects to `/`.
 - `CNAME` — custom domain (`waveon.hxali.com`).
 
 ## Config
 
-Edit the constants near the top of the `<script>` in `index.html` (and copy to `404.html`):
+Edit the constants near the top of the `<script>` in each file:
 
-- `SOURCE_URL` — the HX-Repo manifest the Install button points at.
-- `APP_SCHEME` — the app's URL scheme (`waveon`).
+- `index.html`: `REPO`, `BRANCH` (derive `SOURCE_URL` / `IPA_URL` / releases).
+- `404.html`: `APP_SCHEME`.
+
+The source/repo URL is `https://raw.githubusercontent.com/222769/BitChord-iOS/hxmedia/altstore/hx-repo.json`.
+
+## Notes
+
+- **FlareStore** button uses the community `flarestore://addRepo=<url>` deep link. FlareStore doesn't
+  publish an official scheme, so if it doesn't open, the **Copy source URL** button + a manual
+  "Add repo" paste is the reliable path (works for FlareStore, AltStore and SideStore).
+- SideStore/AltStore buttons use the documented `sidestore://source?url=` / `altstore://source?url=`.
