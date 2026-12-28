@@ -4,148 +4,252 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Waveon — music for iOS</title>
-<meta name="description" content="Waveon — a music player for iOS. Sideload it with FlareStore, AltStore or SideStore." />
+<meta name="description" content="Waveon is a fast, ad-free music player for iPhone and iPad. Stream, download, watch music videos, sing along, and listen together. Sideload it with FlareStore, AltStore or SideStore." />
 <meta name="theme-color" content="#000000" />
 <meta property="og:title" content="Waveon — music for iOS" />
-<meta property="og:description" content="Sideload Waveon with FlareStore, AltStore or SideStore." />
+<meta property="og:description" content="A fast, ad-free music player for iPhone and iPad. Sideload with FlareStore, AltStore or SideStore." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cg fill='none' stroke='%23FA2D48' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 16c2-4 4-4 6 0s4 4 6 0 4-4 6 0'/%3E%3C/g%3E%3C/svg%3E" />
 <style>
   :root {
-    --bg: #000000; --card: #121214; --card-2: #19191c; --line: #262629;
-    --text: #ffffff; --muted: #8a8a90; --accent: #FA2D48;
+    --bg:#000; --card:#121214; --card-2:#19191c; --line:#262629;
+    --text:#fff; --muted:#8a8a90; --soft:#c7c7cc; --accent:#FA2D48;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text); }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased; min-height: 100svh;
-    display: flex; flex-direction: column; align-items: center;
-    padding: max(28px, env(safe-area-inset-top)) 22px max(28px, env(safe-area-inset-bottom));
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+    padding:max(26px,env(safe-area-inset-top)) 22px max(40px,env(safe-area-inset-bottom));
   }
-  .wrap { width: 100%; max-width: 480px; margin: auto 0; }
-  .brand { display: flex; align-items: center; gap: 11px; margin-bottom: 34px; }
-  .brand span { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
-  h1 { font-size: 38px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 14px; }
-  .lede { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 0 0 28px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+  .wrap { width:100%; max-width:720px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:11px; margin-bottom:40px; }
+  .brand span { font-size:22px; font-weight:800; letter-spacing:-0.02em; }
+  .hero h1 { font-size:46px; line-height:1.05; font-weight:800; letter-spacing:-0.03em; margin:0 0 16px; }
+  .hero .lede { font-size:17px; color:var(--muted); margin:0 0 28px; max-width:34em; }
+  .accent { color:var(--accent); }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; }
+  h2.section { font-size:12px; font-weight:700; letter-spacing:0.22em; color:var(--muted); text-transform:uppercase; margin:0 0 14px; }
   .btn {
-    display: flex; align-items: center; justify-content: center; gap: 9px;
-    width: 100%; border-radius: 999px; padding: 16px 20px;
-    font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer;
-    border: 1px solid transparent; -webkit-tap-highlight-color: transparent; color: var(--text);
+    display:flex; align-items:center; justify-content:center; gap:9px; width:100%;
+    border-radius:999px; padding:16px 20px; font-size:16px; font-weight:700; text-decoration:none;
+    cursor:pointer; border:1px solid transparent; color:var(--text); -webkit-tap-highlight-color:transparent;
   }
-  .btn svg { display: block; }
-  .btn-primary { background: #ffffff; color: #000000; }
-  .btn-primary:active { background: #e6e6e6; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-  .btn-ghost { background: var(--card-2); border-color: var(--line); font-size: 15px; padding: 14px 12px; }
-  .btn-ghost:active { background: #222227; }
-  .src {
-    margin-top: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
-    padding: 12px 14px; display: flex; align-items: center; gap: 10px; justify-content: space-between;
+  .btn svg { display:block; }
+  .btn-primary { background:#fff; color:#000; }
+  .btn-primary:active { background:#e6e6e6; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .btn-ghost { background:var(--card-2); border-color:var(--line); font-size:15px; padding:14px 12px; }
+  .btn-ghost:active { background:#222227; }
+  .src { margin-top:16px; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:12px 14px; display:flex; align-items:flex-start; gap:10px; justify-content:space-between; }
+  .src .label { font-size:11px; font-weight:700; letter-spacing:0.22em; color:var(--muted); text-transform:uppercase; margin:0 0 4px; }
+  .src code { font-size:12px; color:var(--soft); word-break:break-all; }
+  .src .copy { flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; background:var(--card-2); color:var(--text); border:1px solid var(--line); border-radius:999px; padding:10px 13px; font-size:13px; font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .src .copy:active { background:#222227; }
+  .hint { margin:12px 2px 0; font-size:12.5px; color:var(--muted); }
+
+  .features { margin-top:40px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .feature { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; }
+  .feature .ico { width:34px; height:34px; border-radius:10px; background:var(--card-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feature .ico svg { stroke:var(--accent); }
+  .feature h3 { font-size:16px; font-weight:800; letter-spacing:-0.01em; margin:0 0 8px; }
+  .feature ul { margin:0; padding:0; list-style:none; }
+  .feature li { position:relative; padding:0 0 7px 15px; font-size:14px; color:var(--soft); }
+  .feature li::before { content:"·"; position:absolute; left:3px; color:var(--accent); font-weight:800; }
+  .feature li:last-child { padding-bottom:0; }
+
+  .steps { margin:36px 0 0; padding:0; list-style:none; counter-reset:step; }
+  .steps li { position:relative; padding:0 0 14px 40px; font-size:15px; color:var(--soft); }
+  .steps li::before { counter-increment:step; content:counter(step); position:absolute; left:0; top:-2px; width:27px; height:27px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--accent); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .steps b { color:var(--text); font-weight:700; }
+
+  .note { margin-top:30px; font-size:13px; color:var(--muted); line-height:1.6; }
+  .foot { margin-top:34px; padding-top:22px; border-top:1px solid var(--line); text-align:center; font-size:12.5px; color:#55555b; }
+  .foot b { color:#8a8a90; } .foot a { color:var(--muted); text-decoration:none; }
+
+  @media (max-width:560px) {
+    .hero h1 { font-size:36px; }
+    .features { grid-template-columns:1fr; }
+    .row { grid-template-columns:1fr; }
   }
-  .src .label { font-size: 11px; font-weight: 700; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; margin: 0 0 4px; }
-  .src code { font-size: 12px; color: #cfcfd4; word-break: break-all; line-height: 1.4; }
-  .src .copy {
-    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
-    background: var(--card-2); color: var(--text); border: 1px solid var(--line);
-    border-radius: 999px; padding: 10px 13px; font-size: 13px; font-weight: 600; cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .src .copy:active { background: #222227; }
-  .steps { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: step; }
-  .steps li {
-    position: relative; padding: 0 0 14px 38px; font-size: 14.5px; line-height: 1.45; color: #c7c7cc;
-  }
-  .steps li::before {
-    counter-increment: step; content: counter(step); position: absolute; left: 0; top: -1px;
-    width: 26px; height: 26px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
-    color: var(--accent); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
-  }
-  .steps b { color: var(--text); font-weight: 700; }
-  .foot { margin-top: 36px; text-align: center; font-size: 12px; color: #55555b; }
-  .foot b { color: #7a7a80; font-weight: 700; }
-  .foot a { color: var(--muted); text-decoration: none; }
-  h2 { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; margin: 0 0 14px; }
-  @media (max-width: 360px) { h1 { font-size: 32px; } .row { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="brand">
-      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#121214" stroke="#262629"/>
-        <g fill="none" stroke="#FA2D48" stroke-width="2.3" stroke-linecap="round">
-          <path d="M6 16c2-4.5 4-4.5 6 0s4 4.5 6 0 4-4.5 6 0"/>
-        </g>
-      </svg>
-      <span>Waveon</span>
-    </div>
-
-    <h1>Your music,<br>your way.</h1>
-    <p class="lede">A fast, ad-free music player for iPhone and iPad. Install it by sideloading — no App Store needed.</p>
-
-    <div class="card">
-      <h2>Install</h2>
-      <a class="btn btn-primary" id="flarestore" href="#">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Add to FlareStore
-      </a>
-      <div class="row">
-        <a class="btn btn-ghost" id="ipa" href="#">Download IPA</a>
-        <a class="btn btn-ghost" id="sidestore" href="#">Add to SideStore</a>
-      </div>
-      <div class="row">
-        <a class="btn btn-ghost" id="altstore" href="#">Add to AltStore</a>
-        <a class="btn btn-ghost" id="releases" href="#">All releases</a>
-      </div>
-
-      <div class="src">
-        <div>
-          <p class="label">Source / repo URL</p>
-          <code id="source-url"></code>
-        </div>
-        <button class="copy" id="copy" type="button" aria-label="Copy source URL">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          <span id="copy-label">Copy</span>
-        </button>
-      </div>
-    </div>
-
-    <ol class="steps">
-      <li>Install a sideloading app — <b>FlareStore</b>, <b>AltStore</b> or <b>SideStore</b>.</li>
-      <li>Add this <b>source URL</b> as a repo (tap <b>Copy</b> above and paste it in), or use a one-tap button.</li>
-      <li>Find <b>Waveon</b> in the store and install. Updates appear there automatically.</li>
-    </ol>
-
-    <p class="foot"><b>Waveon</b> — by HX Media · <a id="gh" href="#">Source on GitHub</a></p>
+<div class="wrap">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#121214" stroke="#262629"/>
+      <g fill="none" stroke="#FA2D48" stroke-width="2.3" stroke-linecap="round"><path d="M6 16c2-4.5 4-4.5 6 0s4 4.5 6 0 4-4.5 6 0"/></g>
+    </svg>
+    <span>Waveon</span>
   </div>
+
+  <div class="hero">
+    <h1>Your music,<br><span class="accent">your way.</span></h1>
+    <p class="lede">A fast, ad-free music player for iPhone and iPad. Stream, download, watch music videos, sing along, and listen together with friends — no App Store, no account, no tracking.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="section">Install</h2>
+    <a class="btn btn-primary" id="flarestore" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Add to FlareStore
+    </a>
+    <div class="row">
+      <a class="btn btn-ghost" id="ipa" href="#">Download IPA</a>
+      <a class="btn btn-ghost" id="sidestore" href="#">Add to SideStore</a>
+    </div>
+    <div class="row">
+      <a class="btn btn-ghost" id="altstore" href="#">Add to AltStore</a>
+      <a class="btn btn-ghost" id="releases" href="#">All releases</a>
+    </div>
+    <div class="src">
+      <div>
+        <p class="label">Source / repo URL</p>
+        <code id="source-url"></code>
+      </div>
+      <button class="copy" id="copy" type="button" aria-label="Copy source URL">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span id="copy-label">Copy</span>
+      </button>
+    </div>
+    <p class="hint">Works with FlareStore, AltStore and SideStore. If a one-tap button doesn&rsquo;t open your store, copy the source URL and paste it into its &ldquo;Add repo&rdquo; screen.</p>
+  </div>
+
+  <h2 class="section" style="margin:44px 0 16px;">Everything it does</h2>
+  <div class="features">
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <h3>Playback &amp; audio</h3>
+      <ul>
+        <li>Stream millions of songs, albums and playlists from YouTube Music</li>
+        <li>Hi-Res Lossless, Lossless and Dolby Atmos where the source offers it</li>
+        <li>Crossfade, a system equalizer, and a sleep timer with volume fade-out</li>
+        <li>Best Part — jump to the most-replayed moment of a track</li>
+        <li>Stats for nerds: codec, bitrate and sample rate</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
+      <h3>Music videos</h3>
+      <ul>
+        <li>Watch the music video inline, right on the player</li>
+        <li>Picture stays locked to the audio engine, so the transport drives it</li>
+        <li>Full-screen and landscape playback</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg></div>
+      <h3>Lyrics &amp; karaoke</h3>
+      <ul>
+        <li>Time-synced lyrics that scroll line by line</li>
+        <li>Translate lyrics inline</li>
+        <li>Karaoke mode</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+      <h3>Your library &amp; sources</h3>
+      <ul>
+        <li>Your YouTube Music library — playlists, albums and artists</li>
+        <li>Import Spotify playlists &amp; browse your Spotify library (matched on YT Music)</li>
+        <li>Add-on sources — plug in extra catalogues by URL</li>
+        <li>Play your own files over SMB and WebDAV</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></div>
+      <h3>Offline &amp; backup</h3>
+      <ul>
+        <li>Download tracks and playlists for offline listening</li>
+        <li>FLAC downloads where available</li>
+        <li>Back up your downloads to Google Drive</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Listen together</h3>
+      <ul>
+        <li>Sync a party with friends in real time</li>
+        <li>Invite by link, 6-character code, or QR</li>
+        <li>Host controls party size and listeners</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="4" width="3" height="14"/></svg></div>
+      <h3>Stats &amp; presence</h3>
+      <ul>
+        <li>Replay — listening stats and a shareable year-in-review poster</li>
+        <li>Discord Rich Presence — show what you&rsquo;re playing</li>
+        <li>Scrobble to Last.fm and ListenBrainz</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+      <h3>On your devices</h3>
+      <ul>
+        <li>CarPlay, plus steering-wheel &amp; Bluetooth controls</li>
+        <li>Siri — &ldquo;play &hellip; in Waveon&rdquo;</li>
+        <li>Home &amp; Lock Screen widgets, Live Activities and the Dynamic Island</li>
+        <li>AirPlay, and a web remote to control playback from any browser on your network</li>
+        <li>Alternate app icons &middot; 17 languages</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Private by design</h3>
+      <ul>
+        <li>No ads and no sign-up required</li>
+        <li>No analytics or tracking — crash reporting is off</li>
+        <li>Your library and settings stay on your device</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h2 class="section" style="margin:44px 0 6px;">How to install</h2>
+  <ol class="steps">
+    <li>Install a sideloading app — <b>FlareStore</b>, <b>AltStore</b> or <b>SideStore</b>.</li>
+    <li>Add the <b>source URL</b> above as a repo (tap <b>Copy</b> and paste it, or use a one-tap button).</li>
+    <li>Find <b>Waveon</b> in the store and install it — updates then appear there automatically.</li>
+  </ol>
+
+  <p class="note">Waveon is distributed outside the App Store and is sideloaded with your own tools. It isn&rsquo;t affiliated with YouTube, Spotify, Discord or Apple.</p>
+
+  <p class="foot"><b>Waveon</b> — by HX Media &middot; <a id="gh" href="#">Source on GitHub</a></p>
+</div>
 
 <script>
   // ---- Config (edit if the repo/domain changes) -----------------------------
-  var REPO       = "222769/BitChord-iOS";
-  var BRANCH     = "hxmedia";
+  var REPO = "222769/BitChord-iOS";
+  var BRANCH = "hxmedia";
   var SOURCE_URL = "https://raw.githubusercontent.com/" + REPO + "/" + BRANCH + "/altstore/hx-repo.json";
-  var IPA_URL    = "https://github.com/" + REPO + "/releases/download/latest/Waveon.ipa";
-  var RELEASES   = "https://github.com/" + REPO + "/releases/latest";
-  var GITHUB     = "https://github.com/" + REPO;
+  var IPA_URL = "https://github.com/" + REPO + "/releases/download/latest/Waveon.ipa";
+  var RELEASES = "https://github.com/" + REPO + "/releases/latest";
+  var GITHUB = "https://github.com/" + REPO;
   // ---------------------------------------------------------------------------
 
   var enc = encodeURIComponent(SOURCE_URL);
   document.getElementById("source-url").textContent = SOURCE_URL;
-  // FlareStore: community-documented addRepo deep link (unencoded). If it doesn't open, the Copy
-  // button + manual "Add repo" paste is the reliable path.
   document.getElementById("flarestore").href = "flarestore://addRepo=" + SOURCE_URL;
-  document.getElementById("sidestore").href  = "sidestore://source?url=" + enc;
-  document.getElementById("altstore").href   = "altstore://source?url=" + enc;
-  document.getElementById("ipa").href        = IPA_URL;
-  document.getElementById("releases").href   = RELEASES;
-  document.getElementById("gh").href         = GITHUB;
+  document.getElementById("sidestore").href = "sidestore://source?url=" + enc;
+  document.getElementById("altstore").href = "altstore://source?url=" + enc;
+  document.getElementById("ipa").href = IPA_URL;
+  document.getElementById("releases").href = RELEASES;
+  document.getElementById("gh").href = GITHUB;
 
-  var copyBtn = document.getElementById("copy");
   var copyLabel = document.getElementById("copy-label");
-  copyBtn.addEventListener("click", function () {
+  document.getElementById("copy").addEventListener("click", function () {
     var done = function () { copyLabel.textContent = "Copied"; setTimeout(function () { copyLabel.textContent = "Copy"; }, 1600); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(SOURCE_URL).then(done, done);
